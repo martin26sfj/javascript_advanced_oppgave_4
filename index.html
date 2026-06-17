@@ -1,13 +1,100 @@
 <!doctype html>
-<html lang="en">
+<html lang="no" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>javascript_advanced_oppgave_4</title>
+    <title>GameDB</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js" defer></script>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="logo">GameDB</a>
+        <div class="header-controls">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+          >
+            <span class="theme-icon">☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <p class="hero-sub">Search and browse games across all platforms.</p>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for a game..."
+            autocomplete="off"
+          />
+          <button id="searchBtn">Search</button>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="filters-section">
+        <div class="filters-inner">
+          <span class="filter-label">Browse by platform</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-platform="">All</button>
+            <button class="filter-btn" data-platform="4">PC</button>
+            <button class="filter-btn" data-platform="187">
+              PlayStation 5
+            </button>
+            <button class="filter-btn" data-platform="18">PlayStation 4</button>
+            <button class="filter-btn" data-platform="1">Xbox</button>
+            <button class="filter-btn" data-platform="7">
+              Nintendo Switch
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="results-section">
+        <div class="results-header">
+          <h2 class="results-title" id="resultsTitle">Popular right now</h2>
+          <span class="results-count" id="resultsCount"></span>
+        </div>
+        <div class="games-grid" id="gamesGrid">
+          <!-- cards injected by JS -->
+        </div>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+        </div>
+        <div class="error-msg" id="errorMsg"></div>
+        <button class="load-more" id="loadMore" style="display: none">
+          Load more
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        GameDB · Powered by <a href="https://rawg.io" target="_blank">RAWG</a>
+      </p>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <script type="module" src="/src/main.js"></script>
+          times;
+        </button>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+    </div>
   </body>
 </html>
